@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap');
+
+@theme{
+    --font-display: "Stack Sans Notch", sans-serif;
+}
+
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* hide horizontal scrollbar where used */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hide horizontal scrollbars in chip rail on mobile */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes marquee-left {
+  0%   { transform: translate3d(0,0,0); }
+  100% { transform: translate3d(-50%,0,0); } /* move by half the track width */
+}
+
+/* Mobile marquee track */
+.marquee-track {
+  display: inline-flex;           /* shrink to content width */
+  width: max-content;             /* exact content width */
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  animation: marquee-left 16s linear infinite;
+}
+
+/* Slightly slower on very small phones */
+@media (max-width: 360px) {
+  .marquee-track { animation-duration: 20s; }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Hide scrollbars (if any horizontal overflow exists elsewhere) */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
