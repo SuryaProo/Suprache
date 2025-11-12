@@ -1,5 +1,5 @@
-// src/pages/ProductsPage.jsx
-import ProductCard from "../components/Productcard";
+
+import ProductCard from "../components/ProductCard"
 import { products } from "../src/data/Products";
 
 const ProductsPage = () => {
